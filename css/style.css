@@ -1,6 +1,6 @@
 /* ============================================================
    Ольга Добриян — уроки хэндпана и боди-перкуссии
-   Дизайн: тёплый минимализм · #F7F5F0 / #1A1A18 / #C4B5A0
+   Дизайн: тёплый минимализм · #F7F5F0 / #3D2E1C / #C4B5A0
    Mobile-first
    ============================================================ */
 
@@ -8,15 +8,15 @@
   --bg: #f7f5f0;
   --bg-dark: #1a1a18;
   --bg-card: #ffffff;
-  --text: #2c2c2a;
-  --text-muted: #6b665e;
+  --text: #3d2e1c;
+  --text-muted: #7b6852;
   --accent: #c4b5a0;
   --accent-dark: #9a8b77;
   --line: #e3ded6;
   --radius: 4px;
 
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Onest", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --container: 1200px;
 }
@@ -80,7 +80,7 @@ img {
 }
 
 .section__title {
-  font-size: clamp(30px, 4.5vw, 52px);
+  font-size: clamp(26px, 3.8vw, 44px);
   margin-bottom: 40px;
 }
 
@@ -271,7 +271,7 @@ img {
 }
 
 .hero__title {
-  font-size: clamp(38px, 6vw, 72px);
+  font-size: clamp(32px, 5vw, 58px);
   max-width: 18ch;
   margin-bottom: 28px;
 }
@@ -308,7 +308,7 @@ img {
 }
 
 .about .section__title {
-  font-size: clamp(34px, 5vw, 60px);
+  font-size: clamp(30px, 4.2vw, 50px);
   font-weight: 500;
   margin-bottom: 24px;
 }
@@ -412,6 +412,20 @@ img {
   color: var(--text);
 }
 
+/* Сноска к ценам — мелким шрифтом сразу под карточками */
+.services__footnote {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.services__footnote sup,
+.card__price sup {
+  color: var(--accent-dark);
+}
+
 .services__photo {
   margin: 48px auto 0;
   max-width: 720px;
@@ -466,106 +480,213 @@ img {
   margin: -16px 0 40px;
 }
 
-/* Горизонтальная лента видео: одна высота, прокрутка вправо */
-.video__scroller {
+/* Галерея «Живые записи»: ряды из кадров разной пропорции, как storyboard */
+.video__row {
   display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  padding-bottom: 16px;
-  -webkit-overflow-scrolling: touch;
+  gap: 20px;
+  margin-bottom: 20px;
 }
 
-.video__scroller::-webkit-scrollbar {
-  height: 6px;
+.video__row:last-child {
+  margin-bottom: 0;
 }
 
-.video__scroller::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 3px;
-}
-
-.video__scroller::-webkit-scrollbar-track {
-  background: var(--line);
-  border-radius: 3px;
-}
-
-.video__card {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* Блок медиа+подписи: ширина равна ширине видео, подпись переносится под ним */
-.video__media {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: max-content;
-  max-width: 100%;
-}
-
-.video__media--vertical {
-  width: calc(192px * 9 / 16);
-}
-
-.video__media--vertical video {
-  width: 100%;
-  height: auto;
-}
-
-.video__card video {
-  height: 192px;
-  width: auto;
-  max-width: none;
-  display: block;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: #e8e4dc;
-}
-
-.video__frame {
+.video__item {
   position: relative;
-  height: 192px;
-  aspect-ratio: 16 / 9;
-  background: #e8e4dc;
-  border-radius: var(--radius);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
   overflow: hidden;
-  flex: 0 0 auto;
+  border-radius: var(--radius);
+  background: #17140f;
+  font: inherit;
 }
 
-.video__frame iframe {
-  position: absolute;
-  inset: 0;
+.video__item--landscape {
+  flex: 1.7778 1.7778 0;
+  aspect-ratio: 16 / 9;
+}
+
+.video__item--portrait {
+  flex: 0.5625 0.5625 0;
+  aspect-ratio: 9 / 16;
+}
+
+.video__item img {
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.video__item:hover img,
+.video__item:focus-visible img {
+  transform: scale(1.05);
+}
+
+.video__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.video__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(23, 20, 15, 0.7) 0%, rgba(23, 20, 15, 0.15) 45%, rgba(23, 20, 15, 0.05) 100%);
+  transition: background 0.3s ease;
+}
+
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(247, 245, 240, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.video__item:hover .video__play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--accent);
+}
+
+.video__play svg {
+  width: 26px;
+  height: 26px;
+  fill: #1d1a16;
+  margin-left: 3px;
+  transition: fill 0.3s ease;
+}
+
+.video__item:hover .video__play svg {
+  fill: #fff;
 }
 
 .video__caption {
-  margin: 12px 0 0;
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  color: #f7f5f0;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color: var(--text-muted);
   text-align: left;
-  max-width: 100%;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
-.video__hint {
-  margin-top: 32px;
-  text-align: center;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
+/* Лайтбокс */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 17, 12, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox__dialog {
+  position: relative;
+  width: min(1100px, 100%);
+}
+
+.lightbox__media iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.lightbox__media video {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 245, 240, 0.15);
+  color: #f7f5f0;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.lightbox__close:hover {
+  background: var(--accent);
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .video__row {
+    flex-direction: column;
+  }
+
+  .video__item--landscape {
+    aspect-ratio: 16 / 9;
+  }
+
+  .video__item--portrait {
+    aspect-ratio: 9 / 16;
+  }
 }
 
 /* ---------- Для организаторов ---------- */
 
 .events {
+  position: relative;
   background: var(--bg-dark);
+  overflow: hidden;
+}
+
+/* Полупрозрачный фон с боке поверх тёмной подложки */
+.events::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/events-bg.jpg") center / cover no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.events > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .events .section__title {
@@ -869,18 +990,6 @@ img {
 
   .fit__cards {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .video__card video {
-    height: 288px;
-  }
-
-  .video__media--vertical {
-    width: calc(288px * 9 / 16);
-  }
-
-  .video__frame {
-    height: 288px;
   }
 
   .how__grid {

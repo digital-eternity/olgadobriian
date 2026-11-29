@@ -59,3 +59,54 @@ document.querySelectorAll(".faq__item").forEach((item) => {
     }
   });
 });
+
+// Лайтбокс для галереи «Живые записи».
+const lightbox = document.getElementById("video-lightbox");
+if (lightbox) {
+  const media = lightbox.querySelector(".lightbox__media");
+  const closeBtn = lightbox.querySelector(".lightbox__close");
+  let lastFocused = null;
+
+  const openLightbox = (item) => {
+    if (item.dataset.embed) {
+      const iframe = document.createElement("iframe");
+      iframe.src = item.dataset.embed + "&autoplay=1";
+      iframe.title = item.getAttribute("aria-label") || "Видео";
+      iframe.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture");
+      iframe.setAttribute("allowfullscreen", "");
+      media.replaceChildren(iframe);
+    } else if (item.dataset.video) {
+      const video = document.createElement("video");
+      video.src = item.dataset.video;
+      if (item.dataset.poster) video.poster = item.dataset.poster;
+      video.controls = true;
+      video.autoplay = true;
+      media.replaceChildren(video);
+    } else {
+      return;
+    }
+    lastFocused = item;
+    lightbox.hidden = false;
+    document.body.classList.add("no-scroll");
+    closeBtn.focus();
+  };
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    media.replaceChildren();
+    document.body.classList.remove("no-scroll");
+    if (lastFocused) lastFocused.focus();
+  };
+
+  document.querySelectorAll(".video__item").forEach((item) => {
+    item.addEventListener("click", () => openLightbox(item));
+  });
+
+  lightbox.querySelectorAll("[data-close]").forEach((el) => {
+    el.addEventListener("click", closeLightbox);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+}

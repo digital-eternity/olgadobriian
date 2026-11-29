@@ -22,12 +22,12 @@
   <!-- Шрифты -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=10">
 
   <!-- Schema.org: LocalBusiness -->
   <script type="application/ld+json">
@@ -216,29 +216,28 @@
         <div class="cards">
           <article class="card">
             <h3 class="card__title">Пробное занятие</h3>
-            <p class="card__price">700–900&nbsp;₽</p>
+            <p class="card__price">700–900&nbsp;₽<sup>*</sup></p>
             <p class="card__meta">60&nbsp;минут</p>
             <p class="card__text">Идеальный способ познакомиться с инструментом</p>
             <a class="card__link" href="https://t.me/digital_eternity" target="_blank" rel="noopener">Записаться</a>
           </article>
           <article class="card">
             <h3 class="card__title">Индивидуальное занятие</h3>
-            <p class="card__price">2&nbsp;000&nbsp;₽</p>
+            <p class="card__price">2&nbsp;000&nbsp;₽<sup>*</sup></p>
             <p class="card__meta">60&nbsp;минут</p>
             <p class="card__text">Максимум внимания и программа под ваш темп</p>
             <a class="card__link" href="https://t.me/digital_eternity" target="_blank" rel="noopener">Записаться</a>
           </article>
           <article class="card">
             <h3 class="card__title">Мини-группа (2–3&nbsp;чел.)</h3>
-            <p class="card__price">700&nbsp;₽</p>
+            <p class="card__price">700&nbsp;₽<sup>*</sup></p>
             <p class="card__meta">за&nbsp;человека&nbsp;&middot; 90&nbsp;минут</p>
             <p class="card__text">Учиться в компании единомышленников веселее</p>
             <a class="card__link" href="https://t.me/digital_eternity" target="_blank" rel="noopener">Записаться</a>
           </article>
         </div>
+        <p class="services__footnote"><sup>*</sup> Можно прийти парой или с&nbsp;другом&nbsp;&mdash; для&nbsp;двоих предусмотрена скидка на&nbsp;любой формат занятия, уточняйте при&nbsp;записи</p>
         <p class="services__note">Занятия проходят в&nbsp;Санкт-Петербурге в&nbsp;районе м.&nbsp;Пионерская или, по&nbsp;согласованию,&nbsp;&mdash; в&nbsp;удобной студии в&nbsp;центре города</p>
-        <p class="services__note">Можно прийти парой или с&nbsp;другом&nbsp;&mdash; для&nbsp;двоих предусмотрена скидка, уточняйте при&nbsp;записи</p>
-        <p class="services__note">Выступления на мероприятиях&nbsp;&mdash; от&nbsp;5&nbsp;000&nbsp;₽/час</p>
         <figure class="services__photo">
           <img src="img/portrait.webp" alt="Портрет Ольги Добриян с хэндпаном" width="1200" height="800" loading="lazy" decoding="async">
         </figure>
@@ -289,43 +288,44 @@
       <div class="container">
         <h2 class="section__title">Живые записи</h2>
         <p class="video__lead">Без&nbsp;студийной обработки&nbsp;&mdash; чтобы вы&nbsp;слышали честно.</p>
-        <div class="video__scroller">
-          <div class="video__card">
-        <div class="video__media">
-            <div class="video__frame">
-              <iframe src="https://vk.com/video_ext.php?oid=-129238775&amp;id=456239361&amp;hash=8491230a6f175343&amp;hd=2" title="Работа над телесной перкуссией — Ольга Добриян, Санкт-Петербург" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <p class="video__caption">Работа над телесной перкуссией</p>
-        </div>
+        <div class="video__gallery">
+          <div class="video__row">
+            <button type="button" class="video__item video__item--landscape" data-embed="https://vk.com/video_ext.php?oid=-129238775&amp;id=456239361&amp;hash=8491230a6f175343&amp;hd=2" aria-label="Смотреть видео: работа над телесной перкуссией">
+              <img src="img/video-poster.webp" alt="Работа над телесной перкуссией" loading="lazy">
+              <span class="video__veil" aria-hidden="true"></span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video__caption">Работа над телесной перкуссией</span>
+            </button>
+            <button type="button" class="video__item video__item--portrait" data-video="video/fest.mp4" data-poster="img/video-poster-1.webp" aria-label="Смотреть видео: отрывок выступления с фестиваля Славянские забавы">
+              <img src="img/video-poster-1.webp" alt="Отрывок выступления с фестиваля «Славянские забавы»" loading="lazy">
+              <span class="video__veil" aria-hidden="true"></span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video__caption">Фестиваль &laquo;Славянские забавы&raquo;</span>
+            </button>
           </div>
-          <div class="video__card">
-        <div class="video__media video__media--vertical">
-            <video controls preload="none" poster="img/video-poster-1.webp" title="Отрывок выступления Ольги Добриян с фестиваля «Славянские забавы» — игра на хэндпане у костра" width="720" height="1280">
-              <source src="video/fest.mp4" type="video/mp4">
-              <p>Ваш браузер не поддерживает видео.</p>
-            </video>
-            <p class="video__caption">Отрывок выступления с&nbsp;фестиваля &laquo;Славянские забавы&raquo;</p>
-        </div>
-          </div>
-          <div class="video__card">
-        <div class="video__media">
-            <div class="video__frame">
-              <iframe src="https://vk.ru/video_ext.php?oid=-100098712&id=456241676&hash=364eddceba14fa18" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            </div>
-            <p class="video__caption">Телесная перкуссия в&nbsp;клубе SummerSwing&nbsp;&mdash; коллектив &laquo;Ритм&nbsp;Pro&raquo;</p>
-        </div>
-          </div>
-          <div class="video__card">
-        <div class="video__media video__media--vertical">
-            <video controls preload="none" poster="img/video-poster-3.webp" title="Выступление Ольги Добриян на хэндпане в «Доме художника», Энгельс — живая музыка" width="720" height="1280">
-              <source src="video/dom-hudozhnika.mp4" type="video/mp4">
-              <p>Ваш браузер не поддерживает видео.</p>
-            </video>
-            <p class="video__caption">&laquo;Дом художника&raquo;, Энгельс</p>
-        </div>
+          <div class="video__row">
+            <button type="button" class="video__item video__item--landscape" data-video="video/dom-hudozhnika.mp4" data-poster="img/video-poster-3.webp" aria-label="Смотреть видео: Дом художника, Энгельс">
+              <img src="img/video-poster-3.webp" alt="Выступление в «Доме художника», Энгельс" loading="lazy">
+              <span class="video__veil" aria-hidden="true"></span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video__caption">&laquo;Дом художника&raquo;, Энгельс</span>
+            </button>
+            <button type="button" class="video__item video__item--landscape" data-embed="https://vk.ru/video_ext.php?oid=-100098712&id=456241676&hash=364eddceba14fa18" aria-label="Смотреть видео: телесная перкуссия в клубе SummerSwing">
+              <img src="img/video-poster-2.webp" alt="Телесная перкуссия в клубе SummerSwing" loading="lazy">
+              <span class="video__veil" aria-hidden="true"></span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video__caption">Клуб SummerSwing&nbsp;&mdash; коллектив &laquo;Ритм&nbsp;Pro&raquo;</span>
+            </button>
           </div>
         </div>
-        <p class="video__hint">Листайте вправо&nbsp;&mdash; будет больше видео.</p>
+
+        <div class="lightbox" id="video-lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр видео">
+          <div class="lightbox__backdrop" data-close></div>
+          <div class="lightbox__dialog">
+            <button type="button" class="lightbox__close" data-close aria-label="Закрыть видео">&times;</button>
+            <div class="lightbox__media"></div>
+          </div>
+        </div>
       </div>
     </section>
 
